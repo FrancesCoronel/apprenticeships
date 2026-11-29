@@ -10,6 +10,7 @@ import { setSearchQuery } from "@/lib/search-query";
 import type { Apprenticeship } from "@/lib/types";
 import ApprenticeshipCard from "./apprenticeship-card";
 import ApprenticeshipList from "./apprenticeship-list";
+import Changelog from "./changelog";
 import Contributors from "./contributors";
 import Footer from "./footer";
 import Hero from "./hero";
@@ -61,6 +62,9 @@ describe("static sections", () => {
     expect(screen.getByText("Latina Dev").closest("a")?.getAttribute("href")).toBe(
       "https://latina.dev/",
     );
+    const changelog = screen.getByText("Changelog").closest("a");
+    expect(changelog?.getAttribute("href")).toBe("/changelog");
+    expect(changelog?.getAttribute("target")).toBeNull();
     expect(screen.getByAltText(/Featured on Product Hunt/).getAttribute("src")).toContain(
       "product-hunt-featured.svg",
     );
@@ -234,5 +238,55 @@ describe("SubmitForm", () => {
     await fillAndSubmit();
     expect(await screen.findByText("Nope")).toBeTruthy();
     expect(screen.getByLabelText("Name of apprenticeship")).toHaveProperty("value", "Acme");
+  });
+});
+
+describe("Changelog", () => {
+  const history = "https://github.com/FrancesCoronel/apprenticeships/pulls";
+  const change = (slug: string, company: string, pr: number) => ({
+    slug,
+    company,
+    pr,
+    url: `https://github.com/x/pull/${pr}`,
+    date: "2026-11-02T00:00:00Z",
+  });
+
+  it("links live listings, marks ones taken down since, and lists removals", () => {
+    render(
+      <Changelog
+        historyUrl={history}
+        liveSlugs={["acme"]}
+        months={[
+          {
+            month: "2026-11",
+            label: "November 2026",
+            added: [change("acme", "Acme", 1), change("gone", "Gone Co", 2)],
+            removed: [change("old", "Old Co", 3)],
+            updates: [],
+          },
+          {
+            month: "2026-10",
+            label: "October 2026",
+            added: [change("acme", "Acme", 4)],
+            removed: [],
+            updates: [{ title: "Add a changelog", pr: 5, url: "https://github.com/x/pull/5", date: "2026-10-03T00:00:00Z" }],
+          },
+        ]}
+      />,
+    );
+    expect(screen.getAllByText("Acme")[0].closest("a")?.getAttribute("href")).toBe("/acme");
+    expect(screen.getByText("Gone Co").closest("a")).toBeNull();
+    expect(screen.getByText("(no longer listed)")).toBeTruthy();
+    expect(screen.getByText(/Old Co\. These programs ended/)).toBeTruthy();
+    expect(screen.getByText("2 new apprenticeships")).toBeTruthy();
+    expect(screen.getByText("1 new apprenticeship")).toBeTruthy();
+    expect(screen.getByText("#5").closest("a")?.getAttribute("href")).toBe("https://github.com/x/pull/5");
+    expect(screen.getAllByText("Nov 2")).toHaveLength(3);
+    expect(screen.getByText("GitHub").closest("a")?.getAttribute("href")).toBe(history);
+  });
+
+  it("says so when there's nothing to show", () => {
+    render(<Changelog historyUrl={history} liveSlugs={[]} months={[]} />);
+    expect(screen.getByText("No changes yet.")).toBeTruthy();
   });
 });

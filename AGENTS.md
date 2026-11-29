@@ -36,6 +36,7 @@ The `add-listing` skill (`.claude/skills/add-listing/`) walks through these step
 - Fill in the PR template, including the checklist. PRs that skip the template may be closed.
 - Agents don't add themselves to `src/data/contributors.json` or the README credits; leave that checklist item unchecked.
 - Don't touch `package.json`, workflows or site code in a listing PR.
+- The [changelog](https://apprenticeships.me/changelog) builds itself from merged PRs (`src/lib/changelog.ts`): added listing files become new apprenticeships, and PRs that change `src/` or `public/` become site updates under the PR's title. So write titles a visitor can read ("Add a changelog page", not "chore: misc"), and label a PR `skip-changelog` to leave it out.
 
 ## Code layout
 
@@ -45,7 +46,7 @@ Next.js App Router with a `src/` directory, deployed on Vercel.
 |---|---|
 | `content/apprenticeships/` | One Markdown file per listing (frontmatter only) |
 | `public/images/apprenticeships/` | Listing images, named to match the listing's `image` field |
-| `src/app/` | Pages (`page.tsx`, `[slug]/page.tsx`), layout, `robots.ts`, `sitemap.ts` |
+| `src/app/` | Pages (`page.tsx`, `[slug]/page.tsx`, `changelog/page.tsx`), layout, `robots.ts`, `sitemap.ts` |
 | `src/components/` | UI components, one per file, kebab-case names |
 | `src/lib/` | Listing loading (`apprenticeships.ts`), GitHub API, JSON-LD, shared types |
 | `src/actions/` | Server actions (the submit form opens a GitHub issue) |

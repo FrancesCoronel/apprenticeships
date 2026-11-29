@@ -88,5 +88,6 @@ location:
 ## Making a Pull Request
 
 - The pull request should have a useful title, like `Add [name of apprenticeship]` instead of `Update README`
+- Merged pull requests appear on the site's [changelog](https://apprenticeships.me/changelog) automatically, so there's nothing else to update. Site changes are listed under the PR's title; maintainers can add the `skip-changelog` label to leave one out.
 - Search previous suggestions before making a new one, as yours may be a duplicate
 - Make an individual pull request for each suggestion

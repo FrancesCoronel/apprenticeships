@@ -104,6 +104,7 @@ Build new UI from these before writing classes by hand. Each lives in `src/compo
 - **`Card`, `cardClasses()` and `LogoPanel`** (`card.tsx`): `surface-raised`, `hairline` edge, `radius-lg`, `shadow-card`; `interactive` adds `shadow-sunlit` on hover when the whole card is a link. `LogoPanel` is the white strip that holds a company logo.
 - **`Chip`** (`chip.tsx`): small round labels. `tone="remote"` is `terrace-tint` with `terrace` text, `neutral` is `surface-stone` with `ink-muted`, `outline` is `surface-raised` with a `hairline` edge for chips on the sunrise band.
 - **`SectionHeading` and `Eyebrow`** (`section-heading.tsx`): see Motifs.
+- **`Changelog`** (`changelog.tsx`): the /changelog timeline. Each month is a `font-display` title with a `remote` chip counting new apprenticeships, beside a `Card` grouping new apprenticeships (terrace links to their pages), site updates (PR titles with a muted `#number` link) and removals (one muted line). When GitHub can't be reached it shows a card that points to GitHub instead.
 
 A pattern used twice becomes a shared component here, and gets a line in this list.
 

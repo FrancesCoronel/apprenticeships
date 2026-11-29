@@ -3,6 +3,8 @@ import Link from "next/link";
 
 const GITHUB_REPO = "https://github.com/FrancesCoronel/apprenticeships";
 
+const footerLink = "inline-flex items-center min-h-6 font-bold underline underline-offset-4 hover:text-night-accent";
+
 const columns = [
   {
     title: "Related resources",
@@ -22,6 +24,7 @@ const columns = [
   {
     title: "Project",
     links: [
+      { name: "Changelog", href: "/changelog", description: "New apprenticeships and site updates, month by month" },
       { name: "GitHub", href: GITHUB_REPO },
       { name: "Code of Conduct", href: `${GITHUB_REPO}/blob/main/.github/CODE_OF_CONDUCT.md` },
     ],
@@ -63,14 +66,15 @@ export default function Footer() {
               <ul className="flex flex-col gap-3">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-bold underline underline-offset-4 hover:text-night-accent"
-                    >
-                      {link.name}
-                    </a>
+                    {link.href.startsWith("/") ? (
+                      <Link href={link.href} className={footerLink}>
+                        {link.name}
+                      </Link>
+                    ) : (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLink}>
+                        {link.name}
+                      </a>
+                    )}
                     {"description" in link && (
                       <p className="text-sm text-on-night-muted">{link.description}</p>
                     )}

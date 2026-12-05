@@ -10,11 +10,6 @@ const columns = [
     title: "Related resources",
     links: [
       {
-        name: "Hire Me",
-        href: "https://engjobsearch.com/",
-        description: "A guide to landing a tech job, from resumes and interview prep to salary negotiation",
-      },
-      {
         name: "Latina Dev",
         href: "https://latina.dev/",
         description: "A directory of Latina software engineers, plus resources for every stage of a tech career",

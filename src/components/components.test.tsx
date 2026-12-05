@@ -56,9 +56,7 @@ describe("static sections", () => {
     );
     expect(screen.getByText("What is an apprenticeship?")).toBeTruthy();
     expect(screen.queryByText("Apprentice.at")).toBeNull();
-    expect(screen.getByText("Hire Me").closest("a")?.getAttribute("href")).toBe(
-      "https://engjobsearch.com/",
-    );
+    expect(screen.queryByText("Hire Me")).toBeNull();
     expect(screen.getByText("Latina Dev").closest("a")?.getAttribute("href")).toBe(
       "https://latina.dev/",
     );

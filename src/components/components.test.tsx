@@ -60,6 +60,11 @@ describe("static sections", () => {
     expect(screen.getByText("Latina Dev").closest("a")?.getAttribute("href")).toBe(
       "https://latina.dev/",
     );
+    for (const file of ["llms.txt", "llms-full.txt", "apprenticeships.json"]) {
+      const link = screen.getByText(file).closest("a");
+      expect(link?.getAttribute("href")).toBe(`/${file}`);
+      expect(link?.getAttribute("target")).toBeNull();
+    }
     const changelog = screen.getByText("Changelog").closest("a");
     expect(changelog?.getAttribute("href")).toBe("/changelog");
     expect(changelog?.getAttribute("target")).toBeNull();

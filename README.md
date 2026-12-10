@@ -1,16 +1,20 @@
 # apprenticeships.me
 
+An open source directory of development and design apprenticeships, for people breaking into tech. The live site is [apprenticeships.me](https://apprenticeships.me), and each listing is one Markdown file in [`content/apprenticeships/`](content/apprenticeships).
+
+The same data is available for AI agents and scripts: [llms.txt](https://apprenticeships.me/llms.txt) (a short index), [llms-full.txt](https://apprenticeships.me/llms-full.txt) (every listing in full) and [apprenticeships.json](https://apprenticeships.me/apprenticeships.json).
+
 ![Screenshot](public/images/readme.png)
 
 [![GitHub Issues](https://img.shields.io/github/issues/francescoronel/apprenticeships.svg)](https://github.com/francescoronel/apprenticeships/issues) [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/francescoronel/apprenticeships.svg)](https://github.com/francescoronel/apprenticeships/pulls) [![MIT License](https://img.shields.io/github/license/francescoronel/apprenticeships.svg)](https://badges.mit-license.org)
 
+> Note that most of these companies don't **always** have applications to their apprenticeship programs open - it's usually seasonal.
+
+## Background
+
 Back in the good old days of the Renaissance, [apprenticeships](https://www.wikiwand.com/en/Apprenticeship) were quite common and acted as legal contracts between the apprentice and master. This was a way for apprentices to start learning the necessary skills in their field and eventually become masters themselves.
 
 Even though the formal university route became more popular over time, there has been a noteworthy trend in the software industry where the idea of an intensive period of training with masters (e.g. [coding bootcamps](https://www.wikiwand.com/en/Coding_bootcamp)) has started to become a popular option once again.
-
-> Note that most of these companies don't **always** have applications to their apprenticeship programs open - it's usually seasonal.
-
-**The directory of apprenticeships is now located at <a href="https://apprenticeships.me" target="_blank" rel="noopener">https://apprenticeships.me</a>.**
 
 ## Contributing
 

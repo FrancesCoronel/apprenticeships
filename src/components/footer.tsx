@@ -24,6 +24,15 @@ const columns = [
       { name: "Code of Conduct", href: `${GITHUB_REPO}/blob/main/.github/CODE_OF_CONDUCT.md` },
     ],
   },
+  {
+    // Plain links in the page body, because agents find llms.txt by following links, not by guessing the path
+    title: "For AI agents",
+    links: [
+      { name: "llms.txt", href: "/llms.txt", file: true, description: "A short index of every apprenticeship" },
+      { name: "llms-full.txt", href: "/llms-full.txt", file: true, description: "Every listing in full, as Markdown" },
+      { name: "apprenticeships.json", href: "/apprenticeships.json", file: true, description: "The same data as JSON" },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -54,14 +63,19 @@ export default function Footer() {
             </a>
           </div>
           {columns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-3 max-w-[340px]">
+            <div key={column.title} className="flex flex-col gap-3 max-w-[240px]">
               <h2 className="text-[13px] leading-4 font-bold uppercase tracking-widest text-night-accent">
                 {column.title}
               </h2>
               <ul className="flex flex-col gap-3">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    {link.href.startsWith("/") ? (
+                    {"file" in link ? (
+                      // Text and JSON routes, not pages: a plain anchor keeps the router from prefetching them
+                      <a href={link.href} className={footerLink}>
+                        {link.name}
+                      </a>
+                    ) : link.href.startsWith("/") ? (
                       <Link href={link.href} className={footerLink}>
                         {link.name}
                       </Link>

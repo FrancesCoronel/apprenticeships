@@ -30,6 +30,9 @@ export default function Navbar() {
           <Link href="/#about" className={linkClass}>
             About
           </Link>
+          <Link href="/resources" className={linkClass}>
+            Resources
+          </Link>
           <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" className={`${linkClass} gap-2`}>
             <Image
               src="/images/github-black.svg"

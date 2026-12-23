@@ -106,6 +106,8 @@ Build new UI from these before writing classes by hand. Each lives in `src/compo
 - **`SectionHeading` and `Eyebrow`** (`section-heading.tsx`): see Motifs.
 - **`Changelog`** (`changelog.tsx`): the /changelog timeline. Each month is a `font-display` title with a `remote` chip counting new apprenticeships, beside a `Card` grouping new apprenticeships (terrace links to their pages), site updates (PR titles with a muted `#number` link) and removals (one muted line). When GitHub can't be reached it shows a card that points to GitHub instead.
 
+- **`ResourceList`** (`resource-list.tsx`): the /resources page, laid out like `Changelog`. Each step of applying has a `font-display` title and a muted intro beside a `Card` of terrace links, each with its publisher in `ink-muted` and a one-line description. The list itself lives in `src/data/resources.ts`.
+
 A pattern used twice becomes a shared component here, and gets a line in this list.
 
 ## Tokens in code

@@ -1,0 +1,24 @@
+name: Agent readiness
+
+# Keeps AGENTS.md accurate (size budget, and every npm script and path it names
+# exists) and checks that agents can read the live site: /llms.txt is there and
+# linked, ClaudeBot isn't blocked, and the homepage has text without JavaScript.
+# Site problems open or update one "agent-readiness" issue.
+on:
+  pull_request:
+    paths: [AGENTS.md, CLAUDE.md, package.json]
+  schedule:
+    - cron: "23 15 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agent-readiness:
+    uses: FrancesCoronel/workflows/.github/workflows/agent-readiness.yml@v1
+    permissions:
+      contents: read
+      issues: write
+    with:
+      site-url: https://apprenticeships.me

@@ -1,0 +1,37 @@
+---
+title: "Checks"
+description: "The commands to run before you open a pull request, and what CI checks."
+icon: "circle-check"
+keywords: ["ci", "lint", "tests", "coverage", "typecheck", "pull request"]
+---
+
+Run these from the repository root before you open any pull request, listing or code:
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm run test:coverage
+npm run build
+```
+
+| Command | What it checks |
+|---|---|
+| `npm run lint` | ESLint, the only style check. There's no Prettier, so don't run it. In `src/`, ESLint also rejects hex colors, `rgb()` and Tailwind's stock colors. |
+| `npm run typecheck` | TypeScript, with no output files |
+| `npm run test:coverage` | Vitest unit tests. CI requires 100% coverage of `src/`, so new code needs tests. The tests also fail when a listing's image file is missing. |
+| `npm run build` | The production build |
+
+## What runs on a pull request
+
+The [PR workflow](https://github.com/FrancesCoronel/apprenticeships/blob/main/.github/workflows/pr.yml) uses shared workflows from [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows):
+
+- **CI**: lint, type check, tests and build
+- **Coverage**: 100% of `src/`
+- **Playwright smoke tests**: the built site opens and works in Chromium
+- **Security**: the shared security checks
+- **Web quality**: zero axe accessibility violations, Lighthouse 90+ performance and 100 for accessibility, best practices and SEO
+
+## Pull request titles
+
+Merged pull requests feed the [changelog](/reference/changelog), so write titles a visitor can read: `Add Acme Corp` or `Add a changelog page`, not `chore: misc`.

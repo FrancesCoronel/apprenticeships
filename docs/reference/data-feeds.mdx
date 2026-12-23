@@ -1,0 +1,66 @@
+---
+title: "Data feeds"
+description: "Every listing as JSON or plain text, for scripts, tools and AI agents."
+icon: "braces"
+keywords: ["api", "json", "llms.txt", "data", "ai agents", "feed"]
+---
+
+The directory is published in three static files, built with the site. They need no key and are free to use under the project's [MIT license](https://github.com/FrancesCoronel/apprenticeships/blob/main/LICENSE).
+
+| URL | Format | Use it for |
+|---|---|---|
+| [`/apprenticeships.json`](https://apprenticeships.me/apprenticeships.json) | JSON | Scripts and tools |
+| [`/llms.txt`](https://apprenticeships.me/llms.txt) | Markdown | A short index for AI agents, following [llmstxt.org](https://llmstxt.org) |
+| [`/llms-full.txt`](https://apprenticeships.me/llms-full.txt) | Markdown | Every listing in full, in one file |
+
+<Note>
+Programs open and close during the year. Send people to the company's page (`applyUrl`) for current dates.
+</Note>
+
+## JSON shape
+
+```bash
+curl https://apprenticeships.me/apprenticeships.json
+```
+
+```json
+{
+  "name": "Apprenticeships.me",
+  "description": "A free, community-curated directory of development and design apprenticeships...",
+  "url": "https://apprenticeships.me",
+  "source": "https://github.com/FrancesCoronel/apprenticeships",
+  "license": "https://github.com/FrancesCoronel/apprenticeships/blob/main/LICENSE",
+  "count": 75,
+  "apprenticeships": [
+    {
+      "company": "Acme Corp",
+      "description": "A 16-week paid software engineering apprenticeship for career changers.",
+      "locations": ["Remote", "Seattle, WA"],
+      "applyUrl": "https://acme.example.com/apprenticeship",
+      "url": "https://apprenticeships.me/acme-corp",
+      "image": "https://apprenticeships.me/images/apprenticeships/acme-corp.png"
+    }
+  ]
+}
+```
+
+<ResponseField name="apprenticeships[].company" type="string">
+  The company that runs the program.
+</ResponseField>
+<ResponseField name="apprenticeships[].description" type="string">
+  One or two sentences about the program.
+</ResponseField>
+<ResponseField name="apprenticeships[].locations" type="string[]">
+  Where apprentices work. Empty when the listing doesn't say.
+</ResponseField>
+<ResponseField name="apprenticeships[].applyUrl" type="string">
+  The company's own page about the program.
+</ResponseField>
+<ResponseField name="apprenticeships[].url" type="string">
+  The listing's page on apprenticeships.me.
+</ResponseField>
+<ResponseField name="apprenticeships[].image" type="string | null">
+  The listing's logo image, or `null` when it has none.
+</ResponseField>
+
+The feeds are built in `src/lib/agent-feeds.ts`. To change what they contain, edit that file and its tests.

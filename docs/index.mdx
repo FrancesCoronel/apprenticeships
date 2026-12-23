@@ -1,0 +1,54 @@
+---
+title: "Introduction"
+description: "How Apprenticeships.me works and how you can help keep it accurate."
+icon: "sun"
+keywords: ["apprenticeships", "open source", "contributing", "directory"]
+---
+
+[Apprenticeships.me](https://apprenticeships.me) is a free, open source directory of development and design apprenticeships: paid, structured training programs at tech companies for people new to the field, including career changers and people without a computer science degree.
+
+The directory is community work. Every listing is one Markdown file in the [GitHub repository](https://github.com/FrancesCoronel/apprenticeships), and anyone can suggest a new program, fix an old one or improve the site.
+
+![The Apprenticeships.me home page with a search field and the list of apprenticeships](/images/site.jpg)
+
+<Note>
+Most companies don't keep their apprenticeship applications open all year. Programs tend to open and close with the seasons, so check the company's page for current dates.
+</Note>
+
+## Start here
+
+<Columns cols={2}>
+  <Card title="Add a listing" icon="plus" href="/listings/add-a-listing">
+    Add a program the directory is missing, as one Markdown file and one image.
+  </Card>
+  <Card title="Run the site locally" icon="terminal" href="/develop/run-locally">
+    Install the Next.js app and see your change before you open a pull request.
+  </Card>
+  <Card title="Other ways to help" icon="hand-heart" href="/ways-to-help">
+    Report a broken link, suggest a feature or submit a program without writing code.
+  </Card>
+  <Card title="Data feeds" icon="braces" href="/reference/data-feeds">
+    Use every listing as JSON or plain text in your own tools and AI agents.
+  </Card>
+</Columns>
+
+## How a listing reaches the site
+
+<Steps>
+  <Step title="A contributor opens a pull request">
+    The pull request adds a Markdown file to `content/apprenticeships/` and a logo image to `public/images/apprenticeships/`.
+  </Step>
+  <Step title="CI checks it">
+    Lint, type checks, unit tests and a production build run on every pull request. A listing whose image is missing fails the tests.
+  </Step>
+  <Step title="A maintainer reviews and merges it">
+    The maintainer checks that the program is real and the link goes to the company's own page about it.
+  </Step>
+  <Step title="Vercel deploys the site">
+    The listing gets its own page, shows up in search and the data feeds, and appears on the [changelog](https://apprenticeships.me/changelog).
+  </Step>
+</Steps>
+
+## Code of conduct
+
+Everyone who takes part agrees to the project's [code of conduct](https://github.com/FrancesCoronel/apprenticeships/blob/main/.github/CODE_OF_CONDUCT.md), so the project stays a harassment-free place for everyone, whatever their background or level of experience.

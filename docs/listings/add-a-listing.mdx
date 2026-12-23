@@ -1,0 +1,71 @@
+---
+title: "Add a listing"
+description: "Add an apprenticeship to the directory with one Markdown file and one image."
+icon: "plus"
+keywords: ["add listing", "markdown", "frontmatter", "pull request"]
+---
+
+Each listing is a Markdown file with frontmatter and no body, plus a logo image. You can do the whole thing in the GitHub web editor, or [run the site locally](/develop/run-locally) to preview it first.
+
+<Steps>
+  <Step title="Check the program isn't listed">
+    Search the [directory](https://apprenticeships.me) and the files in [`content/apprenticeships/`](https://github.com/FrancesCoronel/apprenticeships/tree/main/content/apprenticeships) for the company name. Check [open pull requests](https://github.com/FrancesCoronel/apprenticeships/pulls) too.
+  </Step>
+  <Step title="Fork the repository">
+    [Fork FrancesCoronel/apprenticeships](https://github.com/FrancesCoronel/apprenticeships/fork) and create a branch for your listing.
+  </Step>
+  <Step title="Add the Markdown file">
+    Create `content/apprenticeships/<company-name>.md`, lowercase and hyphenated. The file name becomes the listing's URL, so `content/apprenticeships/acme-corp.md` is served at `apprenticeships.me/acme-corp`.
+
+    ```markdown content/apprenticeships/acme-corp.md
+    ---
+    company: "Acme Corp"
+    description: "A 16-week paid software engineering apprenticeship for career changers, with a mentor and real projects from day one."
+    image: "acme-corp.png"
+    link: "https://acme.example.com/apprenticeship"
+    location:
+      - "Remote"
+      - "Seattle, WA"
+    ---
+    ```
+
+    See [Listing guidelines](/listings/guidelines) for what each field should hold.
+  </Step>
+  <Step title="Add the image">
+    Save the company's logo as `public/images/apprenticeships/<image>`, named exactly like the `image` field. Make it 1000 × 500 pixels and keep it under 250 KB.
+  </Step>
+  <Step title="Add yourself as a contributor">
+    Add your name to the **Contributors** section of `README.md` with a link to your website or GitHub profile.
+  </Step>
+  <Step title="Open a pull request">
+    Title it `Add <Company>`, for example `Add Acme Corp`, and fill in the pull request template and its checklist. Pull requests that skip the template may be closed.
+  </Step>
+</Steps>
+
+## Fields
+
+<ResponseField name="company" type="string" required>
+  The company or organization that runs the program, as it writes its own name.
+</ResponseField>
+
+<ResponseField name="description" type="string" required>
+  One or two plain sentences about the program. Name the length, whether it's paid and who it's for when the company says so.
+</ResponseField>
+
+<ResponseField name="image" type="string" required>
+  The file name of the logo image in `public/images/apprenticeships/`. The tests fail if the file is missing.
+</ResponseField>
+
+<ResponseField name="link" type="string" required>
+  The company's page describing the program. Use the application form only when there's no program page.
+</ResponseField>
+
+<ResponseField name="location" type="string[]">
+  Where apprentices work, one entry per place, such as `"Remote"` or `"London, UK"`. Leave it out when it's unclear, and use `"Multiple Locations"` for more than 10.
+</ResponseField>
+
+## Rules for pull requests
+
+- One listing per pull request.
+- Don't change `package.json`, workflows or site code in a listing pull request.
+- Only add programs you can verify exist. If you work at the company, say so in the pull request.

@@ -1,0 +1,17 @@
+---
+title: "Changelog"
+description: "How the site's changelog builds itself from merged pull requests."
+icon: "history"
+keywords: ["changelog", "release notes", "pull requests", "skip-changelog"]
+---
+
+The [changelog page](https://apprenticeships.me/changelog) lists what changed each month. Nobody writes it by hand: `src/lib/changelog.ts` reads merged pull requests from the GitHub API.
+
+- A pull request that **adds** a file in `content/apprenticeships/` shows as a new apprenticeship.
+- A pull request that **removes** one shows as a removed apprenticeship.
+- A pull request that changes site code in `src/` or `public/` shows as a site update, under the pull request's title. Tests, stories, design system pages, listing images and the Storybook build don't count.
+- Changes to these docs don't show up.
+
+Because the title is what visitors read, write one that makes sense to them, like `Add a changelog page`.
+
+To leave a pull request out, a maintainer adds the `skip-changelog` label.

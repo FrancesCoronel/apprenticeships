@@ -52,6 +52,7 @@ Next.js App Router with a `src/` directory, deployed on Vercel.
 | `src/actions/` | Server actions (the submit form opens a GitHub issue) |
 | `src/data/` | Static data such as `contributors.json` |
 | `src/design-system/` | Storybook token pages for Inti; stories sit beside their components |
+| `scripts/` | Node scripts run by workflows (`indexnow.mjs` pings Bing when listings change; its key is the hex `.txt` in `public/`) |
 | `.storybook/` | Storybook config, the Day/Night theme switch and the server action mock |
 
 Imports use the `@/` alias for `src/`. Environment variables are listed in `.env.example`. Never read or edit `.env` / `.env.local` (they hold a GitHub token); a hook blocks it.

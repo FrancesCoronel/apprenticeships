@@ -54,7 +54,7 @@ Two themes: **Day** (`light`, first) and **Night** (`dark`). Always style throug
 
 ## Motifs
 
-- **Sun mark** (`public/images/logo.svg`, also `src/app/icon.svg`): a gold disc with an inner ring and 24 alternating rays. Nothing sits inside it. It is the logo at small sizes and the page's main image at large ones: cropped by the bottom edge of the sunrise band on the home and listing pages, and by the corner of the About stat card. Minimum size 24px. Never add a face, eyes or a mouth to the sun.
+- **Sun mark** (`public/images/logo.svg`, also `src/app/icon.svg`, and `src/app/apple-icon.png` at 180×180 on the sunrise surface): a gold disc with an inner ring and 24 alternating rays. Nothing sits inside it. It is the logo at small sizes and the page's main image at large ones: cropped by the bottom edge of the sunrise band on the home and listing pages, and by the corner of the About stat card. Minimum size 24px. Never add a face, eyes or a mouth to the sun.
 - **Rising sun eyebrow** (`Eyebrow` and `SectionHeading` in `src/components/section-heading.tsx`): a small half sun on the horizon beside a caps label ("The directory", "About", "Community"), above every section title. Use `SectionHeading` for section titles rather than a bare `h2`.
 - No other illustration. Company logos on cards are the only other imagery; no stock photos of faces.
 
@@ -93,7 +93,7 @@ Add a story beside any new shared component (`src/components/<name>.stories.tsx`
 
 ## Not covered yet
 
-- `apple-icon.png` and the social preview image (`public/images/readme.jpg`) still show the old brand.
+- The social preview image (`public/images/readme.jpg`) still shows the old brand.
 - Fonts are hosted by Google Fonts; no font files are stored here.
 
 ## Components

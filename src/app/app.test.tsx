@@ -72,11 +72,12 @@ describe("robots and sitemap", () => {
     });
   });
 
-  it("lists the home page first, then the changelog and every listing", () => {
+  it("lists the home page first, then the changelog, resources and every listing", () => {
     const entries = sitemap();
     expect(entries[0]).toMatchObject({ url: "https://apprenticeships.me", priority: 1 });
     expect(entries[1]).toMatchObject({ url: "https://apprenticeships.me/changelog" });
-    expect(entries.slice(2).map((e) => e.url)).toEqual(
+    expect(entries[2]).toMatchObject({ url: "https://apprenticeships.me/resources" });
+    expect(entries.slice(3).map((e) => e.url)).toEqual(
       getAllSlugs().map((s) => `https://apprenticeships.me/${s}`),
     );
   });

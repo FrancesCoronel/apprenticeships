@@ -5,6 +5,10 @@ vi.mock("@/lib/apprenticeships", () => ({
   getAllSlugs: vi.fn(() => ["acme", "globex"]),
   getApprenticeshipBySlug: vi.fn(),
 }));
+vi.mock("@/lib/listing-dates", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/listing-dates")>()),
+  getListingDates: vi.fn(),
+}));
 vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => {
     throw new Error("NEXT_NOT_FOUND");
@@ -12,6 +16,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { getApprenticeshipBySlug } from "@/lib/apprenticeships";
+import { getListingDates } from "@/lib/listing-dates";
 import ApprenticeshipPage, { generateMetadata, generateStaticParams } from "./page";
 
 const acme = {
@@ -27,6 +32,7 @@ const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
 beforeEach(() => {
   vi.mocked(getApprenticeshipBySlug).mockReset();
+  vi.mocked(getListingDates).mockResolvedValue(null);
 });
 
 describe("listing page", () => {
@@ -79,6 +85,37 @@ describe("listing page", () => {
     const html = renderToStaticMarkup(await ApprenticeshipPage(params("acme")));
     expect(html).not.toContain("Locations");
     expect(html).not.toContain("prose");
+  });
+
+  it("shows when the listing was added and last updated", async () => {
+    vi.mocked(getApprenticeshipBySlug).mockResolvedValue(acme);
+    vi.mocked(getListingDates).mockResolvedValue({
+      added: "2026-11-23T10:00:00Z",
+      updated: "2026-12-01T09:00:00Z",
+      addedBeforeHistory: false,
+    });
+    const html = renderToStaticMarkup(await ApprenticeshipPage(params("acme")));
+    expect(html).toContain('<time dateTime="2026-11-23T10:00:00Z">November 23, 2026</time>');
+    expect(html).toContain("Last updated");
+    expect(html).toContain("December 1, 2026");
+  });
+
+  it("says an older listing predates the history, and skips an update that is the same commit", async () => {
+    vi.mocked(getApprenticeshipBySlug).mockResolvedValue(acme);
+    vi.mocked(getListingDates).mockResolvedValue({
+      added: "2026-02-27T18:00:00Z",
+      updated: "2026-02-27T18:00:00Z",
+      addedBeforeHistory: true,
+    });
+    const html = renderToStaticMarkup(await ApprenticeshipPage(params("acme")));
+    expect(html).toContain("February 2026 or earlier");
+    expect(html).not.toContain("Last updated");
+  });
+
+  it("leaves dates out when GitHub has none", async () => {
+    vi.mocked(getApprenticeshipBySlug).mockResolvedValue(acme);
+    const html = renderToStaticMarkup(await ApprenticeshipPage(params("acme")));
+    expect(html).not.toContain("Added");
   });
 
   it("404s for an unknown listing", async () => {

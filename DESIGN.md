@@ -54,7 +54,7 @@ Two themes: **Day** (`light`, first) and **Night** (`dark`). Always style throug
 
 ## Motifs
 
-- **Sun mark** (`public/images/logo.svg`, also `src/app/icon.svg`): a gold disc with an inner ring and 24 alternating rays. Nothing sits inside it. It is the logo at small sizes and the page's main image at large ones: cropped by the bottom edge of the sunrise band on the home and listing pages, and by the corner of the About stat card. Minimum size 24px. Never add a face, eyes or a mouth to the sun.
+- **Sun mark** (`public/images/logo.svg`, also `src/app/icon.svg`, and `src/app/apple-icon.png` at 180×180 on the sunrise surface): a gold disc with an inner ring and 24 alternating rays. Nothing sits inside it. It is the logo at small sizes and the page's main image at large ones: cropped by the bottom edge of the sunrise band on the home and listing pages, and by the corner of the About stat card. Minimum size 24px. Never add a face, eyes or a mouth to the sun.
 - **Rising sun eyebrow** (`Eyebrow` and `SectionHeading` in `src/components/section-heading.tsx`): a small half sun on the horizon beside a caps label ("The directory", "About", "Community"), above every section title. Use `SectionHeading` for section titles rather than a bare `h2`.
 - No other illustration. Company logos on cards are the only other imagery; no stock photos of faces.
 
@@ -93,7 +93,7 @@ Add a story beside any new shared component (`src/components/<name>.stories.tsx`
 
 ## Not covered yet
 
-- `apple-icon.png` and the social preview image (`public/images/readme.jpg`) still show the old brand.
+- The social preview image (`public/images/readme.jpg`) still shows the old brand.
 - Fonts are hosted by Google Fonts; no font files are stored here.
 
 ## Components
@@ -105,6 +105,8 @@ Build new UI from these before writing classes by hand. Each lives in `src/compo
 - **`Chip`** (`chip.tsx`): small round labels. `tone="remote"` is `terrace-tint` with `terrace` text, `neutral` is `surface-stone` with `ink-muted`, `outline` is `surface-raised` with a `hairline` edge for chips on the sunrise band.
 - **`SectionHeading` and `Eyebrow`** (`section-heading.tsx`): see Motifs.
 - **`Changelog`** (`changelog.tsx`): the /changelog timeline. Each month is a `font-display` title with a `remote` chip counting new apprenticeships, beside a `Card` grouping new apprenticeships (terrace links to their pages), site updates (PR titles with a muted `#number` link) and removals (one muted line). When GitHub can't be reached it shows a card that points to GitHub instead.
+
+- **`ResourceList`** (`resource-list.tsx`): the /resources page, laid out like `Changelog`. Each step of applying has a `font-display` title and a muted intro beside a `Card` of terrace links, each with its publisher in `ink-muted` and a one-line description. The list itself lives in `src/data/resources.ts`.
 
 A pattern used twice becomes a shared component here, and gets a line in this list.
 

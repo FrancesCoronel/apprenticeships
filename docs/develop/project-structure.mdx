@@ -1,0 +1,52 @@
+---
+title: "Project structure"
+description: "Where listings, pages, components and data live in the repository."
+icon: "folder-tree"
+keywords: ["structure", "folders", "next.js", "app router", "code layout"]
+---
+
+The site uses the Next.js App Router with a `src/` directory and deploys on [Vercel](https://vercel.com). Imports use the `@/` alias for `src/`.
+
+<Tree>
+  <Tree.Folder name="content" defaultOpen>
+    <Tree.Folder name="apprenticeships">
+      <Tree.File name="acme-corp.md" />
+    </Tree.Folder>
+  </Tree.Folder>
+  <Tree.Folder name="public" defaultOpen>
+    <Tree.Folder name="images">
+      <Tree.Folder name="apprenticeships">
+        <Tree.File name="acme-corp.png" />
+      </Tree.Folder>
+    </Tree.Folder>
+  </Tree.Folder>
+  <Tree.Folder name="src" defaultOpen>
+    <Tree.Folder name="actions" />
+    <Tree.Folder name="app" />
+    <Tree.Folder name="components" />
+    <Tree.Folder name="data" />
+    <Tree.Folder name="design-system" />
+    <Tree.Folder name="lib" />
+  </Tree.Folder>
+  <Tree.Folder name="e2e" />
+  <Tree.Folder name="docs" />
+  <Tree.File name="DESIGN.md" />
+</Tree>
+
+| Path | What's there |
+|---|---|
+| `content/apprenticeships/` | One Markdown file per listing, frontmatter only |
+| `public/images/apprenticeships/` | Listing images, named to match each listing's `image` field |
+| `src/app/` | Pages (`page.tsx`, `[slug]/page.tsx`, `changelog/page.tsx`), the layout, `robots.ts`, `sitemap.ts` and the [data feeds](/reference/data-feeds) |
+| `src/components/` | UI components, one per kebab-case file, each with a `.stories.tsx` beside it |
+| `src/lib/` | Listing loading (`apprenticeships.ts`), the GitHub API, JSON-LD, the changelog and shared types |
+| `src/actions/` | Server actions. The submit form's action opens a GitHub issue. |
+| `src/data/` | Static data such as `contributors.json` |
+| `src/design-system/` | Storybook pages for the Inti design tokens |
+| `.storybook/` | Storybook config, the Day and Night theme switch, and a mock for the submit action |
+| `e2e/` | Playwright smoke tests |
+| `docs/` | This documentation site |
+
+## How listings load
+
+`src/lib/apprenticeships.ts` reads every `.md` file in `content/apprenticeships/` at build time with [gray-matter](https://github.com/jonschlinkert/gray-matter), sorts the listings by company name, and uses each file name as the listing's slug. There is no database.

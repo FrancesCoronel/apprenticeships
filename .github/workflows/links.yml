@@ -1,0 +1,28 @@
+name: Links
+
+# Checks that every listing's link still loads, using lychee from the shared
+# ci-markdown workflow. On pull requests it only checks the listing files the
+# PR adds or changes, so an old dead link never blocks a new listing. The
+# weekly run checks every listing and fails when one has gone dead.
+on:
+  pull_request:
+    paths: ["content/apprenticeships/**"]
+  schedule:
+    - cron: "41 14 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    uses: FrancesCoronel/workflows/.github/workflows/ci-markdown.yml@v1
+    with:
+      # Listings are frontmatter only, so there's no prose to lint
+      lint: false
+      # Only the listings: skip the docs, skills and templates
+      lychee-args: --exclude-path '^(\.claude|\.github|[A-Z]+\.md$)'

@@ -1,0 +1,26 @@
+---
+title: "Design system"
+description: "Inti, the design system every page and component on the site follows."
+icon: "palette"
+keywords: ["design system", "inti", "tokens", "storybook", "tailwind", "dark mode"]
+---
+
+Every page and component follows **Inti**, named after the sun in Inca religion, with its green from the andenes, the farming terraces cut into Andean mountainsides. The full guide is [`DESIGN.md`](https://github.com/FrancesCoronel/apprenticeships/blob/main/DESIGN.md); read it before you change markup or styles.
+
+## Rules that catch most pull requests
+
+- **Style only with Inti tokens**, such as `bg-inti`, `text-terrace` or `bg-surface-sunrise`. ESLint rejects hex values, `rgb()` and Tailwind's stock colors in `src/`. To add a color, add a token to `src/app/globals.css` and `src/design-system/tokens.ts`.
+- **Reuse the shared components**: `Button` and `ButtonLink`, `Card` and `LogoPanel`, `Chip`, and `SectionHeading` or `Eyebrow` for section titles.
+- **Check both themes.** The site has a Day (light) and a Night (dark) theme. Check new UI in both.
+- **Gold is for one thing.** Use `inti` gold for the one action that matters in a section, not for text or thin lines.
+- **Plain words.** Sentence case for headings and buttons, no exclamation marks, no emoji in UI copy.
+
+## Storybook
+
+Storybook documents every token and component. Run it locally:
+
+```bash
+npm run storybook
+```
+
+It opens on [http://localhost:6006](http://localhost:6006). Add a `<name>.stories.tsx` beside every new component, and update `DESIGN.md` when you add a token or a shared component.

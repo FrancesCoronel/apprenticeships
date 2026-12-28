@@ -1,0 +1,49 @@
+name: IndexNow
+
+# Tells Bing and the other IndexNow engines which listings changed, so new and
+# edited apprenticeships reach Bing, DuckDuckGo, Copilot and ChatGPT search
+# within hours. See scripts/indexnow.mjs.
+on:
+  push:
+    branches: [main]
+    paths: ["content/apprenticeships/**"]
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Space-separated listing files or site paths, e.g. content/apprenticeships/acme.md /resources"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    name: Ping IndexNow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Submit changed pages
+        env:
+          MANUAL_PAGES: ${{ inputs.pages }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$MANUAL_PAGES" ]; then
+            # shellcheck disable=SC2086 # split into one argument per page
+            node scripts/indexnow.mjs $MANUAL_PAGES
+            exit 0
+          fi
+          # Every listing added, edited, renamed or removed in this push, plus
+          # the homepage that lists them
+          CHANGED=$(git diff --name-only "$BEFORE" HEAD -- 'content/apprenticeships/*.md' 2>/dev/null \
+            || git diff --name-only HEAD~1 HEAD -- 'content/apprenticeships/*.md')
+          # shellcheck disable=SC2086
+          node scripts/indexnow.mjs $CHANGED /

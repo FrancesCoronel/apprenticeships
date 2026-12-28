@@ -11,6 +11,7 @@ import {
   getAllSlugs,
   getApprenticeshipBySlug,
 } from "@/lib/apprenticeships";
+import { formatDate, getListingDates } from "@/lib/listing-dates";
 
 const factLabel = "text-xs leading-4 font-bold uppercase tracking-wider text-ink-muted";
 
@@ -72,6 +73,7 @@ export default async function ApprenticeshipPage({ params }: PageProps) {
     notFound();
   }
 
+  const dates = await getListingDates(slug);
   const url = `https://apprenticeships.me/${slug}`;
   const schema = {
     "@context": "https://schema.org",
@@ -177,6 +179,26 @@ export default async function ApprenticeshipPage({ params }: PageProps) {
               <div className="flex flex-col gap-1">
                 <dt className={factLabel}>Locations</dt>
                 <dd className="font-bold">{apprenticeship.location.join(" · ")}</dd>
+              </div>
+            )}
+            {dates && (
+              <div className="flex flex-col gap-1">
+                <dt className={factLabel}>Added</dt>
+                <dd className="font-bold">
+                  {dates.addedBeforeHistory ? (
+                    "February 2026 or earlier"
+                  ) : (
+                    <time dateTime={dates.added}>{formatDate(dates.added)}</time>
+                  )}
+                </dd>
+              </div>
+            )}
+            {dates && dates.updated !== dates.added && (
+              <div className="flex flex-col gap-1">
+                <dt className={factLabel}>Last updated</dt>
+                <dd className="font-bold">
+                  <time dateTime={dates.updated}>{formatDate(dates.updated)}</time>
+                </dd>
               </div>
             )}
             <div className="flex flex-col gap-1">

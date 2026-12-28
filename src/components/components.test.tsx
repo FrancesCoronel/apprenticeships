@@ -65,6 +65,7 @@ describe("static sections", () => {
       expect(link?.getAttribute("href")).toBe(`/${file}`);
       expect(link?.getAttribute("target")).toBeNull();
     }
+    expect(screen.getByText("Get ready to apply").closest("a")?.getAttribute("href")).toBe("/resources");
     const changelog = screen.getByText("Changelog").closest("a");
     expect(changelog?.getAttribute("href")).toBe("/changelog");
     expect(changelog?.getAttribute("target")).toBeNull();
@@ -80,6 +81,7 @@ describe("static sections", () => {
       "https://github.com/FrancesCoronel/apprenticeships",
     );
     expect(screen.getByText("Directory").getAttribute("href")).toBe("/#search");
+    expect(screen.getByText("Resources").getAttribute("href")).toBe("/resources");
     expect(screen.getByRole("link", { name: "Add a program" }).getAttribute("href")).toBe("/#contribute");
   });
 

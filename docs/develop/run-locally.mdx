@@ -1,0 +1,59 @@
+---
+title: "Run the site locally"
+description: "Install the Next.js app, start it and preview your change."
+icon: "terminal"
+keywords: ["local development", "npm", "next.js", "setup", "node"]
+---
+
+The site is a Next.js app. You need [Git](https://git-scm.com/) and the Node.js version in [`.nvmrc`](https://github.com/FrancesCoronel/apprenticeships/blob/main/.nvmrc) (Node 24). npm is the only package manager; don't add another lockfile.
+
+<Steps>
+  <Step title="Clone your fork">
+    ```bash
+    git clone https://github.com/<your-username>/apprenticeships.git
+    cd apprenticeships
+    ```
+  </Step>
+  <Step title="Use the right Node version">
+    With [nvm](https://github.com/nvm-sh/nvm), this reads `.nvmrc`:
+
+    ```bash
+    nvm use
+    ```
+  </Step>
+  <Step title="Install dependencies">
+    ```bash
+    npm ci
+    ```
+  </Step>
+  <Step title="Start the dev server">
+    ```bash
+    npm run dev
+    ```
+
+    Open [http://localhost:3000](http://localhost:3000). Edits to listings and code reload the page.
+  </Step>
+</Steps>
+
+## Environment variables
+
+You don't need any to browse the site or add a listing. Copy `.env.example` to `.env.local` only if you work on these features:
+
+<ResponseField name="GITHUB_TOKEN" type="string">
+  A [fine-grained token](https://github.com/settings/personal-access-tokens/new) with **Issues: read and write** on your fork. The **Know a program we're missing?** form uses it to open an issue for each submission; without it, the form shows an error. The [changelog page](https://apprenticeships.me/changelog) also uses it, when set, to read merged pull requests with a higher GitHub API rate limit.
+</ResponseField>
+
+<Warning>
+Never commit `.env.local`. It holds your token, and `.gitignore` keeps it out of Git.
+</Warning>
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the production site |
+| `npm run start` | Serves the production build on port 3000 |
+| `npm run storybook` | Opens Storybook on port 6006, with every component and design token |
+| `npm run test:e2e` | Runs the Playwright smoke tests against a production build |
+
+Before you open a pull request, run the [checks](/develop/checks).

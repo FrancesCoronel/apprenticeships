@@ -1,0 +1,25 @@
+---
+title: "Edit or remove a listing"
+description: "Update a listing that changed, or remove a program that ended."
+icon: "pencil"
+keywords: ["edit", "remove", "update", "broken link"]
+---
+
+Programs change their pages, move cities and sometimes close for good. Keeping old listings accurate helps readers as much as adding new ones.
+
+## Edit a listing
+
+1. Find the file in [`content/apprenticeships/`](https://github.com/FrancesCoronel/apprenticeships/tree/main/content/apprenticeships). The file name matches the listing's URL on the site.
+2. Change only the fields that are wrong. If the logo changed, replace the image in `public/images/apprenticeships/` and keep the same file name.
+3. Open a pull request titled `Edit <Company>`.
+
+## Remove a listing
+
+Remove a listing when the company has ended the program, not when applications are closed for the season.
+
+1. Delete the Markdown file and its image.
+2. Open a pull request titled `Remove <Company>`, with a link or a note that shows the program ended.
+
+<Tip>
+Not sure what changed, or don't want to open a pull request? Use the [Edit apprenticeship](https://github.com/FrancesCoronel/apprenticeships/issues/new?template=edit-apprenticeship.yml) or [Remove apprenticeship](https://github.com/FrancesCoronel/apprenticeships/issues/new?template=remove-apprenticeship.yml) issue form instead.
+</Tip>

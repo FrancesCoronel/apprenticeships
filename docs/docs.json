@@ -1,0 +1,45 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Apprenticeships.me",
+  "description": "Contributor docs for Apprenticeships.me, an open source directory of development and design apprenticeships.",
+  "colors": {
+    "primary": "#8a5d00",
+    "light": "#f5c02e",
+    "dark": "#8a5d00"
+  },
+  "favicon": "/images/logo.svg",
+  "logo": {
+    "light": "/images/logo.svg",
+    "dark": "/images/logo.svg"
+  },
+  "icons": { "library": "lucide" },
+  "styling": { "latex": false },
+  "navigation": {
+    "groups": [
+      { "group": "Get started", "pages": ["index", "ways-to-help"] },
+      { "group": "Listings", "pages": ["listings/add-a-listing", "listings/guidelines", "listings/edit-or-remove"] },
+      { "group": "Develop", "pages": ["develop/run-locally", "develop/project-structure", "develop/checks", "develop/design-system"] },
+      { "group": "Reference", "pages": ["reference/data-feeds", "reference/changelog"] }
+    ]
+  },
+  "navbar": {
+    "links": [{ "label": "Apprenticeships.me", "href": "https://apprenticeships.me" }],
+    "primary": { "type": "github", "href": "https://github.com/FrancesCoronel/apprenticeships" }
+  },
+  "contextual": { "options": ["copy", "view", "claude", "chatgpt"] },
+  "footer": {
+    "socials": { "github": "https://github.com/FrancesCoronel/apprenticeships" },
+    "links": [
+      {
+        "header": "Project",
+        "items": [
+          { "label": "Live site", "href": "https://apprenticeships.me" },
+          { "label": "Changelog", "href": "https://apprenticeships.me/changelog" },
+          { "label": "Report a problem", "href": "https://github.com/FrancesCoronel/apprenticeships/issues/new/choose" },
+          { "label": "MIT license", "href": "https://github.com/FrancesCoronel/apprenticeships/blob/main/LICENSE" }
+        ]
+      }
+    ]
+  }
+}
